@@ -12,6 +12,8 @@ Ejemplos:
 """
 import argparse, math, os, subprocess, sys
 import numpy as np
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import figuras_partes
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 W, H = 1080, 1920
@@ -1119,6 +1121,9 @@ def _aspas(n, rng):
     return np.array(out)
 
 
+_PARTES_ES = {v: k for k, v in figuras_partes.NOMBRES.items()}      # nombre en espanol -> clave de la figura armada con piezas
+
+
 def formas(nombre, n, rng, palabra="USA"):
     if nombre == "esfera":
         M, P = 12, 9
@@ -1267,6 +1272,7 @@ def formas(nombre, n, rng, palabra="USA"):
     if nombre == "calavera": return _calavera(n, rng)
     if nombre == "telarana": return _telarana(n, rng)
     if nombre == "texto3d": return _texto3d(n, rng, palabra)
+    if nombre in _PARTES_ES: return figuras_partes.muestrear(_PARTES_ES[nombre], n, rng)
     if nombre == "joya": return _joya(n, rng)
     if nombre == "bipiramide": return _bipiramide(n, rng)
     if nombre == "bandera": return _bandera(n, rng)
@@ -1639,7 +1645,7 @@ def main():
                                                   "plasma", "explosion", "mitades", "cuencos", "planeta_cortado", "toro_cortado", "esfera_en_cubo", "cubo_puntos", "cubitos", "conos_anidados",
                                                   "cubo_partido", "esfera_diagonal", "toro_partido", "cono_partido", "cilindro_partido", "mitades_contrarias", "esferas_contrarias",
                                                   "cubos_contrarios", "rodajas",
-                                                  "flechas", "cadena", "torre_aros", "lapices", "escalera_cubos", "aspas", "flechas_ciclo", "piramide_video", "bipiramide", "prisma_triangular", "prisma_hexagonal", "casita", "buho", "gato", "hongo", "rampa", "escalera", "cruz", "marco", "torre_escalonada"] + CAMPOS + RESIDUALES + PAREDES)
+                                                  "flechas", "cadena", "torre_aros", "lapices", "escalera_cubos", "aspas", "flechas_ciclo", "piramide_video", "bipiramide", "pinguino", "ballena", "astronauta", "robot", "alienigena", "taza", "murcielago", "cactus", "velero", "ojo", "cerebro", "corona", "prisma_triangular", "prisma_hexagonal", "casita", "buho", "gato", "hongo", "rampa", "escalera", "cruz", "marco", "torre_escalonada"] + CAMPOS + RESIDUALES + PAREDES)
     ap.add_argument("--puntos", type=int, default=2500)
     ap.add_argument("--tam", type=float, default=3.0, help="tamaño del punto en px")
     ap.add_argument("--vueltas-min", type=float, default=12, help="vueltas por minuto")
