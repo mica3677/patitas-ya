@@ -17,7 +17,7 @@ def burst(cx,cy,R,col,n=140,steps=60,tw=0.0):
             if rng.random()<tw and t>0.7: b*=rng.uniform(0,2)
             # nucleo blanco caliente al final de cada chispa
             c=np.array(col)*(1-0.5*t)+np.array([1,1,1])*0.5*t if t>0.8 else np.array(col)
-            dot(x,y,c,b*1.6); dot(x+1,y,c,b*0.6)
+            dot(x,y,c,b*1.0)
     # destello central
     for k in range(60):
         dot(cx+rng.normal(0,R*0.06),cy+rng.normal(0,R*0.06),(1,0.95,0.8),1.2)
@@ -27,14 +27,14 @@ def trail(x,y0,y1,col):
         dot(xx+rng.normal(0,1.2),y,col,0.15+0.6*t)
 GOLD=(1.0,0.78,0.25); RED=(1.0,0.25,0.25); PINK=(1.0,0.45,0.7); BLUE=(0.45,0.7,1.0); ORANGE=(1,0.55,0.15)
 # grandes y detras del perro (el perro tapa el centro)
-burst(540,250,300,GOLD,900,110,0.3)
-burst(250,200,230,RED,650,100,0.2)
-burst(840,190,230,BLUE,650,100,0.2)
-burst(170,470,160,PINK,420,75)
-burst(930,470,170,ORANGE,450,75,0.3)
+burst(540,250,300,GOLD,520,110,0.3)
+burst(250,200,230,RED,380,100,0.2)
+burst(840,190,230,BLUE,380,100,0.2)
+burst(170,470,160,PINK,240,75)
+burst(930,470,170,ORANGE,260,75,0.3)
 core=L.copy()
 glow=np.zeros_like(L)
-for r,w in [(2,1.1),(7,0.8),(20,0.5)]:
+for r,w in [(1.5,0.8),(5,0.45),(14,0.25)]:
     g=np.stack([np.asarray(Image.fromarray(np.clip(L[...,k]*60,0,255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(r))).astype(np.float32)/255 for k in range(3)],-1)
     glow+=g*w
 tot=core*1.6+glow*1.3

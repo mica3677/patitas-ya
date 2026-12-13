@@ -17,7 +17,8 @@ fg = fg.clip(0, 255)
 R, G, B = fg[...,0], fg[...,1], fg[...,2]
 exc = np.clip(np.minimum(R, B) - G, 0, None)
 fg[...,0] -= exc; fg[...,2] -= exc
-fg[...,1] = np.minimum(fg[...,1], np.maximum(fg[...,0], fg[...,2]))
+edge = alpha < 0.97
+fg[...,1] = np.where(edge, np.minimum(fg[...,1], np.maximum(fg[...,0], fg[...,2])), fg[...,1])
 alpha = np.clip((alpha - 0.12) / 0.88, 0, 1)
 out = np.dstack([fg.clip(0,255), alpha*255]).astype(np.uint8)
 out[out[...,3]==0]=0
